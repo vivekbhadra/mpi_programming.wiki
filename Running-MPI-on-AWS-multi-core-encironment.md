@@ -4,7 +4,7 @@
 c5.2xlarge - this has 4 real cores  
 ![image](https://github.com/user-attachments/assets/92bcd1d2-4e1d-49ea-977b-1bb04cc82d3d)
 ### Create a new key pair  
-![image](https://github.com/user-attachments/assets/0d1c3db1-1419-4ee1-a816-2450ceace5fe)
+![image](https://github.com/user-attachments/assets/0d1c3db1-1419-4ee1-a816-2450ceace5fe)  
 Keep a track of your key pair, like in my case it is downloaded in ~/Download/. You will need it later.  
 Launch the instance.  
 Go to the instances.  
