@@ -11,13 +11,17 @@ Go to the instances.
 Click on instance ID.  
 Got to the Security.  
 ![image](https://github.com/user-attachments/assets/f8aa5f5e-8d34-45ce-a445-f13607ec7275)  
+
 Click on the Security Group link: launch-wizard  
 Click on Security Group ID.  
 ![image](https://github.com/user-attachments/assets/d77c4985-6faa-4a92-9a73-681bf32a9be0)  
+
 Click on Edit inbound rule:  
 ![image](https://github.com/user-attachments/assets/04afe774-dfbe-4799-9e50-9e21c98d3f5e)  
+
 Click on Add Rule:  
 ![image](https://github.com/user-attachments/assets/a34b00bd-e158-4821-ad75-2653dba61ad5)  
+
 ssh into the instance using the public IP:  
 ```
 vivekb@vivekb-ThinkBook-16-G6-IRL:~$ ssh -i ~/Downloads/my-aws-multi-core.pem ubuntu@18.130.198.187 
@@ -73,7 +77,7 @@ applicable law.
 To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
 ```
-### Install mpi on EC2
+## Install mpi on EC2
 ```
 sudo apt update
 sudo apt install -y openmpi-bin openmpi-common openmpi-doc libopenmpi-dev
@@ -83,20 +87,20 @@ Copyright (C) 2023 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ```
-### Git clone the sample mpi_hello repository 
+## Git clone the sample mpi_hello repository 
 ```
 git clone https://github.com/vivekbhadra/mpi_programming.git
 ```
-### Run the program on 4 different cores (assigned) 
+## Run the program on 4 different cores (assigned) 
 ```
 while true; do taskset -c 0,1,2,3 mpiexec -n 4 ./mpi_hello; done
 ```
 ![image](https://github.com/user-attachments/assets/16af6799-40b5-44b3-977e-c872f83e4dd3)
 
-### Run the program on all the vCores
+## Run the program on all the vCores
 ```
 while true; do mpiexec --bind-to core --map-by core -n 4 ./mpi_hello; done
 ```
 ![image](https://github.com/user-attachments/assets/8000d117-2ebd-4576-8dc4-0621758eab39)
 
-
+Notice the difference in average load on each CPU(s).  
