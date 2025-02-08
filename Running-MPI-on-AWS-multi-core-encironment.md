@@ -87,3 +87,16 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ```
 git clone https://github.com/vivekbhadra/mpi_programming.git
 ```
+### Run the program on 4 different cores (assigned) 
+```
+while true; do taskset -c 0,1,2,3 mpiexec -n 4 ./mpi_hello; done
+```
+![image](https://github.com/user-attachments/assets/16af6799-40b5-44b3-977e-c872f83e4dd3)
+
+### Run the program on all the vCores
+```
+while true; do mpiexec --bind-to core --map-by core -n 4 ./mpi_hello; done
+```
+![image](https://github.com/user-attachments/assets/8000d117-2ebd-4576-8dc4-0621758eab39)
+
+
